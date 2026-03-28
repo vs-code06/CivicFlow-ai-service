@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+motor
+langchain
+langchain-groq
+python-dotenv
+pydantic
+dnspython
+certifi
