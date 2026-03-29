@@ -11,10 +11,12 @@ load_dotenv()
 
 app = FastAPI(title="CivicFlow AI Service")
 
-# Allow requests from the Node.js backend
+# Allow requests from the frontend and backend
+allowed_origins = os.getenv("ALLOWED_ORIGINS", "https://civicflow-mu.vercel.app").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # In production, restrict this to the Node.js backend URL
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
